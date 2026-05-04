@@ -1,0 +1,173 @@
+<!-- FILE: public/index.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="WATT — AI-powered energy consumption monitor with real-time device tracking, weather-driven analysis, and smart savings recommendations.">
+  <title>WATT — AI Energy Monitor</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- Loading Overlay -->
+  <div id="loadingOverlay" class="loading-overlay">
+    <div class="loading-content">
+      <div class="loading-bolt">⚡</div>
+      <h1 class="loading-title">WATT</h1>
+      <p class="loading-tagline">Intelligent Energy Monitoring</p>
+      <div class="loading-bar"><div class="loading-bar-fill"></div></div>
+      <p class="loading-status" id="loadingStatus">Detecting your location...</p>
+    </div>
+  </div>
+
+  <main class="app-shell">
+
+    <!-- ═══ DASHBOARD ═══ -->
+    <section class="dashboard">
+
+      <header class="hero">
+        <div>
+          <p class="eyebrow" id="heroEyebrow">Live Energy Monitor</p>
+          <h1 id="pageTitle"><span class="skeleton skeleton-text" style="width:260px">&nbsp;</span></h1>
+          <p id="lastUpdated" class="subtle">Last updated: loading...</p>
+        </div>
+        <div class="hero-actions">
+          <div class="temp-card glass-card">
+            <span>Today's Peak</span>
+            <strong id="todayTemp"><span class="skeleton skeleton-text" style="width:56px">&nbsp;</span></strong>
+          </div>
+          <button id="refreshButton" class="btn-primary" type="button">↻ Refresh</button>
+        </div>
+      </header>
+
+      <div id="statusBanner" class="status-banner">
+        <span class="status-dot"></span>
+        <span>Loading live data...</span>
+      </div>
+
+      <!-- Stats -->
+      <section class="stats-grid">
+        <article class="stat glass-card">
+          <span>📍 Location</span>
+          <strong id="locationText"><span class="skeleton skeleton-text" style="width:100px">&nbsp;</span></strong>
+        </article>
+        <article class="stat glass-card">
+          <span>⚡ Weekly Energy</span>
+          <strong id="weeklyKwh"><span class="skeleton skeleton-text" style="width:70px">&nbsp;</span></strong>
+        </article>
+        <article class="stat glass-card">
+          <span>💰 Weekly Cost</span>
+          <strong id="weeklyCost"><span class="skeleton skeleton-text" style="width:70px">&nbsp;</span></strong>
+        </article>
+        <article class="stat glass-card">
+          <span>📅 Monthly Est.</span>
+          <strong id="monthlyCost"><span class="skeleton skeleton-text" style="width:70px">&nbsp;</span></strong>
+        </article>
+      </section>
+
+      <!-- Insights -->
+      <section class="insights-panel glass-card" id="insightsPanel" style="display:none">
+        <div class="section-heading">
+          <h2>💡 Smart Insights</h2>
+          <span class="badge badge-green" id="savingsBadge">Save ₹0/mo</span>
+        </div>
+        <div id="insightsList" class="insights-list"></div>
+        <div id="alertsList" class="alerts-list"></div>
+      </section>
+
+      <!-- Weather -->
+      <section class="panel glass-card">
+        <div class="section-heading">
+          <h2>🌡️ 7-Day Temperature</h2>
+          <span id="tariffText" class="badge badge-muted">Loading...</span>
+        </div>
+        <div id="weatherList" class="weather-list"></div>
+      </section>
+
+      <!-- Devices -->
+      <section class="panel flush">
+        <div class="section-heading">
+          <h2>📱 Devices</h2>
+          <span>Ranked by weekly consumption</span>
+        </div>
+        <div id="deviceGrid" class="device-grid"></div>
+      </section>
+
+      <!-- How it works -->
+      <section class="panel glass-card how-it-works">
+        <details>
+          <summary class="section-heading clickable">
+            <h2>🔍 How It Works</h2>
+            <span class="chevron">›</span>
+          </summary>
+          <div class="how-content">
+            <div class="how-grid">
+              <div class="how-card">
+                <strong>📍 Location</strong>
+                <p>Auto-detected via IP geolocation (ip-api.com → ipapi.co fallback). No GPS data stored.</p>
+              </div>
+              <div class="how-card">
+                <strong>🌡️ Weather</strong>
+                <p>Real 7-day temperatures from Open-Meteo archive. Drives AC & fan usage calculations.</p>
+              </div>
+              <div class="how-card">
+                <strong>⚡ Energy</strong>
+                <p>kWh = Effective Watts × Hours ÷ 1000. Hours based on device type, temperature, day type.</p>
+              </div>
+              <div class="how-card">
+                <strong>💰 Cost</strong>
+                <p>Country-specific tariffs. Monthly = daily avg × 30.44 days. All figures are estimates.</p>
+              </div>
+            </div>
+            <p class="how-disclaimer"><em>Estimates based on typical residential patterns. Actual consumption depends on device age, settings, and habits.</em></p>
+          </div>
+        </details>
+      </section>
+
+      <footer class="app-footer">
+        <p>WATT v2.0 — AI-Powered Energy Intelligence</p>
+        <p class="subtle">ip-api.com · Open-Meteo · Groq Llama 3.3 70B</p>
+      </footer>
+    </section>
+
+    <!-- ═══ CHAT PANEL ═══ -->
+    <aside class="chat-panel">
+      <header class="chat-header">
+        <div>
+          <p class="eyebrow">⚡ AI Energy Advisor</p>
+          <h2>WATT Chat</h2>
+        </div>
+        <button id="clearChatButton" class="btn-ghost" type="button">Clear</button>
+      </header>
+
+      <div class="memory-row">
+        <span id="memoryPill">0 / 20</span>
+        <span id="modelLabel" class="badge badge-blue">Llama 3.3 70B</span>
+      </div>
+
+      <div id="chatMessages" class="chat-messages" aria-live="polite"></div>
+
+      <div id="suggestionsRow" class="suggestions-row">
+        <button class="suggestion-pill" data-message="Which device consumes the most energy?">⚡ Top consumer</button>
+        <button class="suggestion-pill" data-message="What was my energy usage yesterday?">📅 Yesterday</button>
+        <button class="suggestion-pill" data-message="Give me a summary of this week's energy usage">📊 Weekly</button>
+        <button class="suggestion-pill" data-message="Compare today's usage with yesterday">🔄 Compare</button>
+        <button class="suggestion-pill" data-message="How can I reduce my electricity bill?">💰 Save</button>
+        <button class="suggestion-pill" data-message="How is the temperature affecting my energy consumption?">🌡️ Heat</button>
+      </div>
+
+      <form id="chatForm" class="chat-form">
+        <input id="chatInput" type="text" autocomplete="off" placeholder="Ask about today, yesterday, weekly trends..." aria-label="Message WATT">
+        <button type="submit" id="chatSendButton">➤</button>
+      </form>
+    </aside>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
